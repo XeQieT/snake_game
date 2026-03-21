@@ -30,7 +30,6 @@ class InputHandler:
 
     @staticmethod
     def wait_for_restart_or_quit() -> str:
-        """Returns 'restart' or 'quit'."""
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -40,3 +39,13 @@ class InputHandler:
                         return "restart"
                     if event.key == pygame.K_q:
                         return "quit"
+
+    @staticmethod
+    def wait_for_any_key() -> None:
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+                if event.type == pygame.KEYDOWN:
+                    return
